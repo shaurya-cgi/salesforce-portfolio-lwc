@@ -1,0 +1,72 @@
+<template>
+    <div class="portfolio-card">
+        <template lwc:if={isLoaded}>
+            <div class="portfolio-header">
+                <template lwc:if={photoUrl}>
+                    <img src={photoUrl} alt={name} class="portfolio-photo" />
+                </template>
+                <div class="portfolio-heading">
+                    <h1 class="portfolio-name">{name}</h1>
+                    <template lwc:if={title}>
+                        <p class="portfolio-title">{title}</p>
+                    </template>
+                </div>
+            </div>
+
+            <template lwc:if={bio}>
+                <p class="portfolio-bio">{bio}</p>
+            </template>
+
+            <template lwc:if={hasSkills}>
+                <div class="portfolio-section">
+                    <h2>Skills</h2>
+                    <ul class="portfolio-skills">
+                        <template for:each={skills} for:item="skill">
+                            <li key={skill} class="portfolio-skill-pill">{skill}</li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <div class="portfolio-section portfolio-contact">
+                <h2>Contact</h2>
+                <ul class="portfolio-links">
+                    <template lwc:if={email}>
+                        <li>
+                            <lightning-icon icon-name="utility:email" size="x-small"></lightning-icon>
+                            <a href={email}>{email}</a>
+                        </li>
+                    </template>
+                    <template lwc:if={phone}>
+                        <li>
+                            <lightning-icon icon-name="utility:phone_portrait" size="x-small"></lightning-icon>
+                            <span>{phone}</span>
+                        </li>
+                    </template>
+                    <template lwc:if={linkedInUrl}>
+                        <li>
+                            <lightning-icon icon-name="utility:link" size="x-small"></lightning-icon>
+                            <a href={linkedInUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+                    </template>
+                    <template lwc:if={gitHubUrl}>
+                        <li>
+                            <lightning-icon icon-name="utility:link" size="x-small"></lightning-icon>
+                            <a href={gitHubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+
+        <template lwc:elseif={hasError}>
+            <div class="portfolio-error">
+                <p>Unable to load portfolio: {error}</p>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <lightning-spinner alternative-text="Loading portfolio" size="small"></lightning-spinner>
+        </template>
+    </div>
+</template>

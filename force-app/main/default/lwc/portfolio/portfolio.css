@@ -1,0 +1,84 @@
+.portfolio-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.portfolio-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.portfolio-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.portfolio-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.portfolio-title {
+    font-size: 1rem;
+    color: #706e6b;
+    margin: 0.25rem 0 0;
+}
+
+.portfolio-bio {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.portfolio-section {
+    margin-top: 1.25rem;
+}
+
+.portfolio-section h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.portfolio-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.portfolio-skill-pill {
+    background-color: #f3f2f2;
+    border-radius: 1rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8125rem;
+}
+
+.portfolio-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.portfolio-links li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.portfolio-error {
+    color: #ba0517;
+}
