@@ -1,58 +1,59 @@
-# Salesforce DX Project
+# Personal Portfolio — Lightning Web Component
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A Salesforce Lightning Web Component (LWC) that renders a personal portfolio — About, Experience, Projects, Education, Skills, and Contact — directly on the Home Page. All data is pulled live from a single **Account** record via an Apex controller; nothing is hardcoded in the component.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+![Portfolio LWC on the Home Page](docs/images/portfolio-home.png)
 
-## Prerequisites
+## How It Works
 
-Before you start, make sure you have:
+```mermaid
+graph LR
+A["Account record<br/>(Is_Portfolio_Owner__c = true)"] -->|SOQL query| B["PortfolioController.getPortfolioAccount()<br/>(Apex, WITH USER_MODE)"]
+B -->|"@wire returns data"| C["portfolio.js"]
+C --> D["portfolio.html<br/>(rendered on Home Page)"]
+```
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+1. **Data model** — Custom fields on the standard `Account` object hold the portfolio content (see [force-app/main/default/objects/Account/fields](force-app/main/default/objects/Account/fields)):
+   - `Portfolio_Title__c`, `Location__c`, `Bio__c`, `Skills__c`, `Photo_URL__c`
+   - `Email__c`, `LinkedIn_URL__c`, `GitHub_URL__c`
+   - `Education__c`, `Experience__c`, `Projects__c` — long text fields holding one or more entries. Entries are separated by a line containing only `@@@`; each entry's first line is a `|`-separated header, and subsequent lines starting with `- ` become bullet points.
+   - `Is_Portfolio_Owner__c` — checkbox flagging which single Account is used as the portfolio's data source (the Home Page has no record context to key off of).
+2. **Controller** — [PortfolioController.cls](force-app/main/default/classes/PortfolioController.cls) exposes a single `@AuraEnabled(cacheable=true)` method that queries the flagged Account `WITH USER_MODE` for FLS/object security.
+3. **Component** — [portfolio](force-app/main/default/lwc/portfolio) wires up to the controller, parses the delimited long-text fields into structured lists, and renders everything with plain HTML/CSS (no flexipage metadata was hand-authored; the component is added to the Home Page through Lightning App Builder).
+4. **Security** — [Portfolio_Access.permissionset-meta.xml](force-app/main/default/permissionsets/Portfolio_Access.permissionset-meta.xml) grants read/edit field-level security on the custom fields, and the [Account page layout](force-app/main/default/layouts/Account-Account%20Layout.layout-meta.xml) exposes them for editing directly on the record.
+
+## Editing Your Data
+
+Because the component always reads live data, you can update your portfolio in either of two ways:
+
+- **Recommended**: Open the flagged Account record in Salesforce and edit the **Portfolio Information** / **Education, Experience & Projects** sections directly.
+- **Bulk reset**: Edit [scripts/apex/insertPortfolioData.apex](scripts/apex/insertPortfolioData.apex) and re-run it with `sf apex run --file scripts/apex/insertPortfolioData.apex --target-org <alias>` to upsert the record from scratch.
 
 ## Project Structure
 
-Your DX project follows this structure:
+- **`force-app/main/default/lwc/portfolio/`** — the LWC bundle (`.html`, `.js`, `.css`, `.js-meta.xml`)
+- **`force-app/main/default/classes/`** — `PortfolioController.cls` (+ test class)
+- **`force-app/main/default/objects/Account/fields/`** — custom fields backing the portfolio
+- **`force-app/main/default/permissionsets/`** — `Portfolio_Access` permission set
+- **`force-app/main/default/layouts/`** — updated Account page layout
+- **`scripts/apex/insertPortfolioData.apex`** — one-time/anonymous Apex script to seed the Account record
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Deploying
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+```powershell
+sf project deploy start --source-dir force-app --target-org <your-org-alias>
+sf org assign permset --name Portfolio_Access --target-org <your-org-alias>
+sf apex run --file scripts/apex/insertPortfolioData.apex --target-org <your-org-alias>
+```
 
-## Get Started
-
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+Then, in Setup → Home → Edit Page, drag the **Portfolio** component onto the Home Page and activate it.
 
 ## Common Salesforce CLI Commands
-
-Here are common CLI commands that you'll use the most:
 
 - `sf org login web`: Authorize an org
 - `sf org open`: Open your org in a browser
 - `sf org create scratch`: Create a scratch org
 - `sf project deploy start`: Deploy metadata to your org
 - `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
 - `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
-
-## Use Agentforce Vibes to Build Lightning Apps
-
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
-
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
 
