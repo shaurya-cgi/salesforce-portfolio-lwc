@@ -10,16 +10,125 @@
                     <template lwc:if={title}>
                         <p class="portfolio-title">{title}</p>
                     </template>
+                    <template lwc:if={location}>
+                        <p class="portfolio-location">
+                            <lightning-icon icon-name="utility:location" size="x-small"></lightning-icon>
+                            {location}
+                        </p>
+                    </template>
                 </div>
             </div>
 
             <template lwc:if={bio}>
-                <p class="portfolio-bio">{bio}</p>
+                <div class="portfolio-section">
+                    <h2>About</h2>
+                    <p class="portfolio-bio">{bio}</p>
+                </div>
+            </template>
+
+            <template lwc:if={hasExperience}>
+                <div class="portfolio-section">
+                    <h2>Experience</h2>
+                    <ul class="portfolio-timeline">
+                        <template for:each={experience} for:item="job">
+                            <li key={job.key} class="portfolio-timeline-item">
+                                <div class="portfolio-timeline-header">
+                                    <span class="portfolio-timeline-title">{job.title}</span>
+                                    <span class="portfolio-timeline-org"> · {job.company}</span>
+                                </div>
+                                <div class="portfolio-timeline-meta">
+                                    <template lwc:if={job.duration}>
+                                        <span>{job.duration}</span>
+                                    </template>
+                                    <template lwc:if={job.location}>
+                                        <span> · {job.location}</span>
+                                    </template>
+                                </div>
+                                <ul class="portfolio-bullets">
+                                    <template for:each={job.bullets} for:item="bullet">
+                                        <li key={bullet.key}>{bullet.text}</li>
+                                    </template>
+                                </ul>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <template lwc:if={hasProjects}>
+                <div class="portfolio-section">
+                    <h2>Projects</h2>
+                    <ul class="portfolio-projects">
+                        <template for:each={projects} for:item="project">
+                            <li key={project.key} class="portfolio-project-card">
+                                <div class="portfolio-project-header">
+                                    <template lwc:if={project.url}>
+                                        <a
+                                            href={project.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="portfolio-project-title"
+                                            >{project.title}</a
+                                        >
+                                    </template>
+                                    <template lwc:else>
+                                        <span class="portfolio-project-title">{project.title}</span>
+                                    </template>
+                                    <template lwc:if={project.status}>
+                                        <span class="portfolio-status-pill">{project.status}</span>
+                                    </template>
+                                </div>
+                                <template lwc:if={project.technologies}>
+                                    <p class="portfolio-project-tech">{project.technologies}</p>
+                                </template>
+                                <ul class="portfolio-bullets">
+                                    <template for:each={project.bullets} for:item="bullet">
+                                        <li key={bullet.key}>{bullet.text}</li>
+                                    </template>
+                                </ul>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <template lwc:if={hasEducation}>
+                <div class="portfolio-section">
+                    <h2>Education</h2>
+                    <ul class="portfolio-timeline">
+                        <template for:each={education} for:item="school">
+                            <li key={school.key} class="portfolio-timeline-item">
+                                <div class="portfolio-timeline-header">
+                                    <span class="portfolio-timeline-title">{school.institution}</span>
+                                </div>
+                                <template lwc:if={school.degree}>
+                                    <div class="portfolio-timeline-org">{school.degree}</div>
+                                </template>
+                                <div class="portfolio-timeline-meta">
+                                    <template lwc:if={school.duration}>
+                                        <span>{school.duration}</span>
+                                    </template>
+                                    <template lwc:if={school.location}>
+                                        <span> · {school.location}</span>
+                                    </template>
+                                    <template lwc:if={school.grade}>
+                                        <span> · {school.grade}</span>
+                                    </template>
+                                </div>
+                                <ul class="portfolio-bullets">
+                                    <template for:each={school.bullets} for:item="bullet">
+                                        <li key={bullet.key}>{bullet.text}</li>
+                                    </template>
+                                </ul>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
             </template>
 
             <template lwc:if={hasSkills}>
                 <div class="portfolio-section">
-                    <h2>Skills</h2>
+                    <h2>Technical Skills</h2>
                     <ul class="portfolio-skills">
                         <template for:each={skills} for:item="skill">
                             <li key={skill} class="portfolio-skill-pill">{skill}</li>
@@ -34,13 +143,19 @@
                     <template lwc:if={email}>
                         <li>
                             <lightning-icon icon-name="utility:email" size="x-small"></lightning-icon>
-                            <a href={email}>{email}</a>
+                            <a href={emailLink}>{email}</a>
                         </li>
                     </template>
                     <template lwc:if={phone}>
                         <li>
                             <lightning-icon icon-name="utility:phone_portrait" size="x-small"></lightning-icon>
-                            <span>{phone}</span>
+                            <a href={phoneLink}>{phone}</a>
+                        </li>
+                    </template>
+                    <template lwc:if={location}>
+                        <li>
+                            <lightning-icon icon-name="utility:location" size="x-small"></lightning-icon>
+                            <span>{location}</span>
                         </li>
                     </template>
                     <template lwc:if={linkedInUrl}>
@@ -70,3 +185,4 @@
         </template>
     </div>
 </template>
+

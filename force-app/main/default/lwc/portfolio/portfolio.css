@@ -1,5 +1,5 @@
 .portfolio-card {
-    max-width: 720px;
+    max-width: 840px;
     margin: 0 auto;
     padding: 1.5rem;
     background-color: #ffffff;
@@ -33,9 +33,18 @@
     margin: 0.25rem 0 0;
 }
 
+.portfolio-location {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.875rem;
+    color: #706e6b;
+    margin: 0.25rem 0 0;
+}
+
 .portfolio-bio {
-    margin-bottom: 1rem;
     line-height: 1.5;
+    margin: 0;
 }
 
 .portfolio-section {
@@ -62,6 +71,104 @@
     border-radius: 1rem;
     padding: 0.25rem 0.75rem;
     font-size: 0.8125rem;
+}
+
+.portfolio-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.portfolio-timeline-item {
+    border-left: 3px solid #f3f2f2;
+    padding-left: 0.75rem;
+}
+
+.portfolio-timeline-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.portfolio-timeline-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+}
+
+.portfolio-timeline-org {
+    font-weight: 600;
+    color: #444;
+}
+
+.portfolio-timeline-meta {
+    font-size: 0.8125rem;
+    color: #706e6b;
+    margin: 0.15rem 0 0.35rem;
+}
+
+.portfolio-bullets {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.portfolio-bullets li {
+    margin-bottom: 0.2rem;
+}
+
+.portfolio-projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.portfolio-project-card {
+    background-color: #fafafa;
+    border: 1px solid #f3f2f2;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+}
+
+.portfolio-project-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.portfolio-project-title {
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: #0070d2;
+    text-decoration: none;
+}
+
+.portfolio-project-title:hover {
+    text-decoration: underline;
+}
+
+.portfolio-status-pill {
+    background-color: #eef4ff;
+    color: #0070d2;
+    border-radius: 1rem;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.portfolio-project-tech {
+    font-size: 0.8125rem;
+    color: #706e6b;
+    margin: 0.25rem 0 0.5rem;
 }
 
 .portfolio-links {
